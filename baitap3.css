@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    color: white;
+    padding: 15px 30px;
+}
+
+header .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+header nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+header nav a:hover {
+    background: #555;
+    border-radius: 5px;
+}
+
+header .login {
+    font-size: 14px;
+}
+
+/* Container layout */
+.container {
+    display: flex;
+    min-height: calc(100vh - 120px);
+    background: #f5f5f5;
+}
+
+/* Sidebar trái */
+.sidebar-left {
+    width: 20%;
+    background: #e5e5e5;
+    padding: 20px;
+}
+
+.sidebar-left a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    margin-bottom: 10px;
+}
+.sidebar-left a {
+    display: block;
+    text-decoration: none;
+    color: #0078d7; /* Màu xanh */
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.sidebar-left a:hover {
+    color: #0056a6; /* Xanh đậm hơn khi hover */
+}
+
+
+/* Nội dung chính */
+main {
+    flex: 1;
+    background: white;
+    padding: 30px;
+}
+
+main h1 {
+    margin-bottom: 10px;
+}
+
+main p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Sidebar phải */
+.sidebar-right {
+    width: 20%;
+    background: #e5e5e5;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ads {
+    background: white;
+    text-align: center;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Footer */
+footer {
+    background: #444;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ------------------------------
+   Responsive Design (RWD)
+--------------------------------*/
+
+/* Màn hình nhỏ hơn 900px */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar-left, .sidebar-right {
+        width: 100%;
+        order: 2;
+    }
+
+    main {
+        order: 1;
+    }
+
+    .sidebar-right {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .ads {
+        width: 45%;
+    }
+}
+
+/* Màn hình nhỏ hơn 600px */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header nav {
+        margin-top: 10px;
+    }
+
+    .sidebar-right {
+        flex-direction: column;
+    }
+
+    .ads {
+        width: 100%;
+    }
+}
